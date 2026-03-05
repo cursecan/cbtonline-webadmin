@@ -22,4 +22,7 @@ export const scheduleService = {
     cancel: (id) => {
         return api.post(`/masterbook/schedule/${id}/cancel/`)
     },
+    peserta: (id) => {
+        return api.get(`/masterbook/schedule/${id}/peserta/`)
+    }
 }

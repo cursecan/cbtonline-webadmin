@@ -57,7 +57,6 @@ api.interceptors.response.use(
     const message = data?.message || error.message;
 
     const apiError = new ApiError(message, status, data);
-    console.log(apiError);
     
 
     if (error.response.status === 401 && !originalRequest._retry) {

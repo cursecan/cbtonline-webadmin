@@ -54,7 +54,10 @@ function RouteComponent() {
                                     <TableCell>
                                         <div className="">
                                             <div className="">{i.mapel}</div>
-                                            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aliquid, iusto.
+                                            <div className="text-gray-500 text-xs">
+                                                {i.description || 'No description, Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur, assumenda.'}
+                                            </div>
+                                            
                                         </div>
                                     </TableCell>
                                     <TableCell>{i.soal_count}</TableCell>

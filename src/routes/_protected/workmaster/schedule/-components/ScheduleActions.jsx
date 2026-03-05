@@ -7,12 +7,14 @@ import jsPDF from "jspdf"
 import {autoTable} from "jspdf-autotable"
 import QRCode from "qrcode"
 import dayjs from "dayjs"
+import CopyTaskModal from "../../task/-components/actions/CopyTaskModal"
 
 const ScheduleActions = ({schedule, soal}) => {
     // state
     const cancelState = useDisclosure()
     const closeState = useDisclosure()
-
+    const copyState = useDisclosure()
+    
     const printQr = async () => {
         const doc = new jsPDF()
         const qr = await QRCode.toDataURL(schedule.id)
@@ -101,6 +103,9 @@ const ScheduleActions = ({schedule, soal}) => {
 
                 <DropdownMenu>
                     <DropdownSection title={'Actions'}>
+                        <DropdownItem onPress={copyState.onOpen}>
+                            Copy
+                        </DropdownItem>
                         <DropdownItem onPress={printQr}>
                             Download Cover
                         </DropdownItem>
@@ -116,6 +121,9 @@ const ScheduleActions = ({schedule, soal}) => {
                     </DropdownSection>
                 </DropdownMenu>
             </Dropdown>
+
+            {/* copy */}
+            <CopyTaskModal state={copyState} task={schedule.mastertask} />
 
             {/* Cancel */}
             <CancelSchedule state={cancelState} schedule={schedule} />

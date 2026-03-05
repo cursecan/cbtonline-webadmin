@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { scheduleService } from '../../../../service/masterbook/schdule.service'
 import { Clock10Icon, Download, QrCode } from 'lucide-react'
-import { Badge, Button, Chip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '@heroui/react'
+import { Badge, Button, Chip, Popover, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow, Tooltip } from '@heroui/react'
 import dayjs from 'dayjs'
 import IconButton from '../../../../components/form/IconButton'
 
@@ -23,8 +23,6 @@ function RouteComponent() {
     }
 
     const data = query.data.data
-
-    console.log(data);
     
 
     return (
@@ -47,6 +45,7 @@ function RouteComponent() {
                             Jadwal Pelaksanaan
                         </TableColumn>
                         <TableColumn>Judul</TableColumn>
+                        <TableColumn>Peserta</TableColumn>
                         <TableColumn>Jumlah Soal</TableColumn>
                         <TableColumn>Semester</TableColumn>
                         <TableColumn>Kelas</TableColumn>
@@ -64,9 +63,10 @@ function RouteComponent() {
                                     <TableCell>
                                         <div className="">
                                             <div className="">{i.mastertask.mapel}</div>
-                                            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloribus, soluta!
+                                            <div className="text-gray-500 text-xs">{ i.mastertask.description || 'No description, Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur, assumenda.'}</div>
                                         </div>
                                     </TableCell>
+                                    <TableCell>{i.peserta}</TableCell>
                                     <TableCell>{i.mastertask.soal_count}</TableCell>
                                     <TableCell>{i.mastertask.semester}</TableCell>
                                     <TableCell>
@@ -79,21 +79,29 @@ function RouteComponent() {
                                         </div>
                                     </TableCell>
                                     <TableCell>{i.mastertask.create_by.username||'-'}</TableCell>
-                                    <TableCell>{i.status.message}</TableCell>
+                                    <TableCell>
+                                        <Chip size='sm'>
+                                            {i.status.message}
+                                        </Chip>
+                                    </TableCell>
                                     <TableCell>
                                         <div className="flex flex-row-reverse">
                                             <Button variant='light'>
                                                 <Link to={'$id'} params={{id: i.id}}>View</Link>
                                             </Button>
-                                            <IconButton 
-                                                isDisabled
-                                                variant="light"
-                                                icon={<Download size={16} />}
-                                            />
-                                            <IconButton
-                                                variant="light"
-                                                icon={<QrCode size={16} />}
-                                            />
+                                            <Tooltip size='sm' content='On maintenance'>
+                                                <IconButton
+                                                    variant="light"
+                                                    icon={<Download size={16} />}
+                                                />
+                                            </Tooltip>
+                                            <Tooltip content="On maintenance" size='sm'>
+                                                <IconButton
+                                                    variant="light"
+                                                    icon={<QrCode size={16} />}
+                                                />
+
+                                            </Tooltip>
                                         </div>
                                     </TableCell>
                                 </TableRow>

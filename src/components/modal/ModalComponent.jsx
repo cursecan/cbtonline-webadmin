@@ -9,12 +9,13 @@ const ModalComponent = ({
     state,
     hideFooter=false,
     isOpen=true,
+    ...props
     // onOpenChange=()=>{}
 }) => {
     return (
         <>
             { triggerButton && triggerButton }
-            <Modal isOpen={isOpen && state?.isOpen} onOpenChange={state?.onOpenChange}>
+            <Modal isOpen={isOpen && state?.isOpen} onOpenChange={state?.onOpenChange} {...props} >
                 <ModalContent>
                     {
                         (onClose) => (<>

@@ -8,6 +8,7 @@ import { useState } from "react"
 import { taskService } from "../../../../../service/masterbook/task.service"
 import { useToast } from "../../../../../lib/useToast"
 import { useNavigate } from "@tanstack/react-router"
+import CopyTaskModal from "./actions/CopyTaskModal"
 
 const TaskActions = ({task}) => {
     const editState = useDisclosure()
@@ -47,19 +48,19 @@ const TaskActions = ({task}) => {
         }
     })
 
-    const copyMutation = useMutation({
-        mutationFn: async ({id, payload}) => {
-            return await taskService.copy(id, payload)
-        },
-        onSuccess: (res) => {
-            toast.success('Berhasil membuat copy task.')
-            copyState.onClose()
-            navigate({to: `/task/${res.data.id}`})
-        },
-        onError: (e) => {
-            toast.error(e.message)
-        }
-    })
+    // const copyMutation = useMutation({
+    //     mutationFn: async ({id, payload}) => {
+    //         return await taskService.copy(id, payload)
+    //     },
+    //     onSuccess: (res) => {
+    //         toast.success('Berhasil membuat copy task.')
+    //         copyState.onClose()
+    //         navigate({to: `/task/${res.data.id}`})
+    //     },
+    //     onError: (e) => {
+    //         toast.error(e.message)
+    //     }
+    // })
 
     const delMutation = useMutation({
         mutationFn: async (id) => {
@@ -147,54 +148,7 @@ const TaskActions = ({task}) => {
 
 
             {/* Copy */}
-            <ModalComponent
-                state={copyState}
-                header={'Copy Task'}
-                formId={'copy-task'}
-            >
-                <div className="">
-                    <div className="mb-6 text-foreground">
-                        Copy tugas akan membuat task baru tanpa merubah isi soal dan jawaban.
-                    </div>
-                    <Form id="copy-task" className="space-y-2"
-                        onSubmit={(e) => {
-                            e.preventDefault()
-                            copyMutation.mutate({
-                                id: task.id,
-                                payload: formTask
-                            })
-                        }}
-                    >
-                        <Input
-                            label="Mata Pelajaran"
-                            isRequired
-                            isReadOnly
-                            value={formTask.mapel}
-                        />
-                        <Input
-                            label="Deskripsi"
-                            value={formTask.description}
-                            description="Deskripsikan task / tugas yang kamu buat."
-                            onChange={(e) => setFormTask({...formTask, description: e.target.value})}
-                        />
-                        <SelectComponent
-                            isRequired
-                            label='Kelas'
-                            value={formTask.kelas}
-                            dataOptions={kelasOption}
-                            description=""
-                            onChange={(e) => setFormTask({...formTask, kelas: e.target.value})}
-                        />
-                        <SelectComponent
-                            isRequired 
-                            label={'Semester'}
-                            value={formTask.semester}
-                            dataOptions={semesterOption}
-                            onChange={(e) => setFormTask({...formTask, semester: e.target.value})}
-                        />
-                    </Form>
-                </div>
-            </ModalComponent>
+            <CopyTaskModal state={copyState} task={task} />
 
             {/* Delete */}
             <ModalComponent

@@ -15,6 +15,7 @@
     "@heroui/react": "^2.8.9",
     "@heroui/system": "^2.4.27",
     "@heroui/theme": "^2.4.26",
+    "@imagekit/react": "^5.0.2",
     "@internationalized/date": "^3.10.1",
     "@react-aria/i18n": "^3.12.14",
     "@tailwindcss/vite": "^4.1.18",

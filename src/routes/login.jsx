@@ -20,10 +20,7 @@ function RouteComponent() {
     e.preventDefault()
     const res = await authService.login(form)
     tokenStore.setAccessToken(res.data.access)
-    navigate({to: '/workmaster/task', replace: true})
-
-    console.log(res);
-    
+    navigate({to: '/workmaster/task', replace: true})    
   }
 
   return <div className='h-screen flex items-center justify-center'>

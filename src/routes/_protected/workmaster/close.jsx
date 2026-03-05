@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { scheduleService } from '../../../service/masterbook/schdule.service'
 import { Button, Chip, Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '@heroui/react'
+import { formatFullDate } from '../../../lib/dayFormat'
 
 export const Route = createFileRoute('/_protected/workmaster/close')({
   component: RouteComponent,
@@ -23,7 +24,7 @@ function RouteComponent() {
     const data = query?.data.data
 
     return (
-        <div className="">
+        <div className="space-y-6">
             <div className="px-6">
                 <div className="text-2xl text-secondary font-bold">Closed Task</div>
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. At, vero.
@@ -33,7 +34,10 @@ function RouteComponent() {
                 <Table>
                     <TableHeader>
                         <TableColumn>No</TableColumn>
-                        <TableColumn>Jadwal</TableColumn>
+                        <TableColumn>Schedule Date</TableColumn>
+                        <TableColumn>Closed At</TableColumn>
+                        <TableColumn>Total Peserta</TableColumn>
+                        <TableColumn>Rate Nilai</TableColumn>
                         <TableColumn>Judul</TableColumn>
                         <TableColumn>Semester</TableColumn>
                         <TableColumn>Kelas</TableColumn>
@@ -45,11 +49,14 @@ function RouteComponent() {
                                 return (
                                     <TableRow key={index}>
                                         <TableCell>{index+1}</TableCell>
-                                        <TableCell>{i.start_date}</TableCell>
+                                        <TableCell>{formatFullDate(i.schedule_date)}</TableCell>
+                                        <TableCell>-</TableCell>
+                                        <TableCell>{i.peserta}</TableCell>
+                                        <TableCell>0</TableCell>
                                         <TableCell>
                                             <div className="">
                                                 <div className="">{i.mastertask.mapel}</div>
-                                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quibusdam dicta, minima, ducimus aspernatur adipisci amet incidunt iure pariatur dolorum vel eum ipsam voluptatem, architecto deserunt quae. Expedita quidem facilis ea.
+                                                <div className="text-xs text-gray-500">{i.mastertask.description || 'No description.'}</div>
                                             </div>
                                         </TableCell>
                                         <TableCell>
