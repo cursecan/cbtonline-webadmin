@@ -86,11 +86,11 @@ const TaskActions = ({task}) => {
                 </DropdownTrigger>
                 <DropdownMenu variant="flat">
                     <DropdownSection title={'More Actions'}>
-                        <DropdownItem onPress={editState.onOpen} key={'edit'} shortcut="E" description="Allows you to edit task">
-                            Edit
-                        </DropdownItem>
                         <DropdownItem onPress={copyState.onOpen} key={'copy'} shortcut="C" description="Copy the task">
                             Copy
+                        </DropdownItem>
+                        <DropdownItem onPress={editState.onOpen} key={'edit'} shortcut="E" description="Allows you to edit task">
+                            Edit
                         </DropdownItem>
                         <DropdownItem onPress={delState.onOpen} className="text-danger" key={'del'} color="danger" shortcut="D" description="Permanent delete task">
                             Delete

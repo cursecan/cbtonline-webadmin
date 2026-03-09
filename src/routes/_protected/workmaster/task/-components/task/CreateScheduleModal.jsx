@@ -22,7 +22,7 @@ const CreateScheduleModal = ({task, disableTrigger=true}) => {
 
 
     const isDateUnavailable = (date) => {
-        return (isWeekend(date, locale) || date < nowdays.date)
+        return (isWeekend(date, locale) || date <= nowdays.date)
     }
 
     const mutation = useMutation({

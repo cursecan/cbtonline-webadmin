@@ -17,6 +17,7 @@ import { Route as ProtectedMasterRouteRouteImport } from './routes/_protected/ma
 import { Route as ProtectedWorkmasterCloseRouteImport } from './routes/_protected/workmaster/close'
 import { Route as ProtectedWorkmasterTaskIndexRouteImport } from './routes/_protected/workmaster/task/index'
 import { Route as ProtectedWorkmasterScheduleIndexRouteImport } from './routes/_protected/workmaster/schedule/index'
+import { Route as ProtectedMasterPengajarIndexRouteImport } from './routes/_protected/master/pengajar/index'
 import { Route as ProtectedMasterKelasIndexRouteImport } from './routes/_protected/master/kelas/index'
 import { Route as ProtectedWorkmasterTaskIdRouteImport } from './routes/_protected/workmaster/task/$id'
 import { Route as ProtectedWorkmasterScheduleIdRouteImport } from './routes/_protected/workmaster/schedule/$id'
@@ -64,6 +65,12 @@ const ProtectedWorkmasterScheduleIndexRoute =
     path: '/schedule/',
     getParentRoute: () => ProtectedWorkmasterRouteRoute,
   } as any)
+const ProtectedMasterPengajarIndexRoute =
+  ProtectedMasterPengajarIndexRouteImport.update({
+    id: '/pengajar/',
+    path: '/pengajar/',
+    getParentRoute: () => ProtectedMasterRouteRoute,
+  } as any)
 const ProtectedMasterKelasIndexRoute =
   ProtectedMasterKelasIndexRouteImport.update({
     id: '/kelas/',
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/workmaster/schedule/$id': typeof ProtectedWorkmasterScheduleIdRoute
   '/workmaster/task/$id': typeof ProtectedWorkmasterTaskIdRoute
   '/master/kelas/': typeof ProtectedMasterKelasIndexRoute
+  '/master/pengajar/': typeof ProtectedMasterPengajarIndexRoute
   '/workmaster/schedule/': typeof ProtectedWorkmasterScheduleIndexRoute
   '/workmaster/task/': typeof ProtectedWorkmasterTaskIndexRoute
 }
@@ -104,6 +112,7 @@ export interface FileRoutesByTo {
   '/workmaster/schedule/$id': typeof ProtectedWorkmasterScheduleIdRoute
   '/workmaster/task/$id': typeof ProtectedWorkmasterTaskIdRoute
   '/master/kelas': typeof ProtectedMasterKelasIndexRoute
+  '/master/pengajar': typeof ProtectedMasterPengajarIndexRoute
   '/workmaster/schedule': typeof ProtectedWorkmasterScheduleIndexRoute
   '/workmaster/task': typeof ProtectedWorkmasterTaskIndexRoute
 }
@@ -118,6 +127,7 @@ export interface FileRoutesById {
   '/_protected/workmaster/schedule/$id': typeof ProtectedWorkmasterScheduleIdRoute
   '/_protected/workmaster/task/$id': typeof ProtectedWorkmasterTaskIdRoute
   '/_protected/master/kelas/': typeof ProtectedMasterKelasIndexRoute
+  '/_protected/master/pengajar/': typeof ProtectedMasterPengajarIndexRoute
   '/_protected/workmaster/schedule/': typeof ProtectedWorkmasterScheduleIndexRoute
   '/_protected/workmaster/task/': typeof ProtectedWorkmasterTaskIndexRoute
 }
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/workmaster/schedule/$id'
     | '/workmaster/task/$id'
     | '/master/kelas/'
+    | '/master/pengajar/'
     | '/workmaster/schedule/'
     | '/workmaster/task/'
   fileRoutesByTo: FileRoutesByTo
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/workmaster/schedule/$id'
     | '/workmaster/task/$id'
     | '/master/kelas'
+    | '/master/pengajar'
     | '/workmaster/schedule'
     | '/workmaster/task'
   id:
@@ -157,6 +169,7 @@ export interface FileRouteTypes {
     | '/_protected/workmaster/schedule/$id'
     | '/_protected/workmaster/task/$id'
     | '/_protected/master/kelas/'
+    | '/_protected/master/pengajar/'
     | '/_protected/workmaster/schedule/'
     | '/_protected/workmaster/task/'
   fileRoutesById: FileRoutesById
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedWorkmasterScheduleIndexRouteImport
       parentRoute: typeof ProtectedWorkmasterRouteRoute
     }
+    '/_protected/master/pengajar/': {
+      id: '/_protected/master/pengajar/'
+      path: '/pengajar'
+      fullPath: '/master/pengajar/'
+      preLoaderRoute: typeof ProtectedMasterPengajarIndexRouteImport
+      parentRoute: typeof ProtectedMasterRouteRoute
+    }
     '/_protected/master/kelas/': {
       id: '/_protected/master/kelas/'
       path: '/kelas'
@@ -251,10 +271,12 @@ declare module '@tanstack/react-router' {
 
 interface ProtectedMasterRouteRouteChildren {
   ProtectedMasterKelasIndexRoute: typeof ProtectedMasterKelasIndexRoute
+  ProtectedMasterPengajarIndexRoute: typeof ProtectedMasterPengajarIndexRoute
 }
 
 const ProtectedMasterRouteRouteChildren: ProtectedMasterRouteRouteChildren = {
   ProtectedMasterKelasIndexRoute: ProtectedMasterKelasIndexRoute,
+  ProtectedMasterPengajarIndexRoute: ProtectedMasterPengajarIndexRoute,
 }
 
 const ProtectedMasterRouteRouteWithChildren =

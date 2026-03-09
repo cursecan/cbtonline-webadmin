@@ -9,18 +9,14 @@ export const Route = createFileRoute('/_protected/workmaster/task/')({
 })
 
 function RouteComponent() {
-    const query = useQuery({
+    const {data} = useQuery({
         queryKey: ["tasks"],
         queryFn: async () => {
             return await taskService.getTasks();
         },
+        select: (data) => data.data.results,
+        initialData: []
     });
-
-    if (query.isLoading) {
-        return <div>Loading...</div>
-    }
-
-    const data = query.data.data
 
 
     return (
@@ -46,7 +42,7 @@ function RouteComponent() {
                         </TableHeader>
                         <TableBody>
                         {
-                            data.results.map((i, index) => {
+                            data?.map((i, index) => {
                                 return (
                                 <TableRow key={index}>
                                     <TableCell>{index+1}</TableCell>

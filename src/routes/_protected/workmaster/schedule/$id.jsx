@@ -19,35 +19,36 @@ function RouteComponent() {
     const { id } = useParams({from: '/_protected/workmaster/schedule/$id'})
     const pesertaState = useDisclosure()
 
-    const scheduleQuery = useQuery({
+    const {data:dataSchedule, isLoading: loadingSchedule} = useQuery({
         queryKey: ['schedule', id],
         queryFn: async () => {
             return await scheduleService.detail(id)
-        }
+        },
+        select: (data) => data.data,
     })
 
-    const pesertaQuery = useQuery({
+    const {data:peserta, isLoading: loadingPeserta} = useQuery({
         queryKey: ['schedule_peserta', id],
         queryFn: async () => {
             return await scheduleService.peserta(id)
-        }
+        },
+        select: (data) => data.data,
     })
 
-    const querySoal = useQuery({
+    const {data:dataSoal,isLoading: loadingSoal} = useQuery({
         queryKey: ['schedule-soals', id],
         queryFn: async () => {
             return await scheduleService.soal(id)
-        }
+        },
+        select: (data) => data.data,
     })
 
-    if (scheduleQuery.isLoading || querySoal.isLoading) return null
 
-    const dataSchedule = scheduleQuery?.data.data
-    const dataSoal = querySoal?.data.data
-    const peserta = pesertaQuery?.data.data || []
-    
-    
-    
+    const loading = loadingPeserta || loadingSchedule || loadingSoal
+
+    if (loading) {
+        return null
+    }
     
     return (
         <div className="flex flex-col gap-8">
@@ -75,7 +76,7 @@ function RouteComponent() {
                         </div>
                         <div className="text-center space-y-5">
                             <div className="text-2xl font-light">{dataSchedule.mastertask.mapel}</div>
-                            <div className="text-foreground-500">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, impedit.</div>
+                            <div className="text-foreground-500">{dataSchedule.mastertask.description || 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, impedit.'}</div>
                             <div className="">
                                 <div className="italic text-foreground">Semester {dataSchedule.mastertask.semester}</div>
                             </div>
@@ -146,7 +147,7 @@ function RouteComponent() {
                     </TableHeader>
                     <TableBody>
                         {
-                            peserta.map(i => {
+                            peserta?.map(i => {
                                 return (
                                     <TableRow key={i.id}>
                                         <TableCell>
@@ -168,7 +169,9 @@ function RouteComponent() {
                                             { i.end_date ? formatFullDate(i.end_date) : '-'}
                                         </TableCell>
                                         <TableCell>
-                                            0
+                                            <div className="flex justify-end">
+                                                <Chip size='sm' variant='flat'>{i.score}</Chip>
+                                            </div>
                                         </TableCell>
                                     </TableRow>
 

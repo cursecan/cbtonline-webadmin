@@ -61,6 +61,7 @@ api.interceptors.response.use(
 
     if (error.response.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
+          
             return new Promise((resolve, reject) => {
             failedQueue.push({ 
                 resolve: () => resolve(api(originalRequest)),
@@ -71,6 +72,7 @@ api.interceptors.response.use(
 
         originalRequest._retry = true;
         isRefreshing = true;
+        
 
         try {
             await refreshApi()
@@ -80,7 +82,7 @@ api.interceptors.response.use(
         } catch (err) {
             processQueue(err, null);
             tokenStore.clearAccessToken();
-            window.location.href = "/login";
+            
             return Promise.reject(
                 new ApiError("Failed to refresh token", 401)
             );

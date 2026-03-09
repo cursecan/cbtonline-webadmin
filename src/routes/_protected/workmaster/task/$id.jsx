@@ -15,26 +15,32 @@ export const Route = createFileRoute('/_protected/workmaster/task/$id')({
 function RouteComponent() {
     const { id } = useParams({from: '/_protected/workmaster/task/$id'});
     const navigate = useNavigate()
-    const query = useQuery({
+    const {data:dataTask, isLoading: loadingTask} = useQuery({
         queryKey: ["task", id],
         queryFn: async () => {
             return await taskService.detail(id);
         },
+        select: (data) => data?.data
     });
 
-    const querySoal = useQuery({
+    const {data: soals, isLoading: loadingSoal} = useQuery({
         queryKey: ["task-soals", id],
         queryFn: async () => {
             return await taskService.soal(id);
         },
+        select: (data) => data?.data
     });
 
-    if (query.isLoading) {
-        return <div>Loading...</div>
+
+    const loading = loadingTask || loadingSoal
+
+    if (loading) {
+        return null
     }
 
-    const data = query.data.data;
-    const soals = querySoal.data?.data?.results || [];
+    
+
+
 
     return (
         <div className="flex flex-col gap-6">
@@ -47,7 +53,7 @@ function RouteComponent() {
                         Task
                     </BreadcrumbItem>
                     <BreadcrumbItem href='#'>
-                        { data.mapel }
+                        { dataTask.mapel }
                     </BreadcrumbItem>
                 </Breadcrumbs>
             </div>
@@ -55,22 +61,19 @@ function RouteComponent() {
                 <Card className='w-100'>
                     <CardHeader className='bg-stripe-gradient-primary text-white'>
                         <div className="w-full">
-                            <div className="text-3xl font-semibold">{data.mapel}</div>
+                            <div className="text-3xl font-semibold">{dataTask.mapel}</div>
                             <div className="flex justify-between text-sm">
-                                <div className="">Kelas {data.kelas.display_kelas}</div>
-                                <div className="">Semester {data.semester}</div>
+                                <div className="">Kelas {dataTask.kelas.display_kelas}</div>
+                                <div className="">Semester {dataTask.semester}</div>
                             </div>
                         </div>
                     </CardHeader>
                     <CardBody>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Perspiciatis officiis maiores, aperiam eius accusamus nam reiciendis tempora facilis dolor nostrum.
+                        {dataTask.description || 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, sunt!'}
                     </CardBody>
                     <CardFooter className='justify-end gap-2'>
-                        {/* <Button variant='shadow' color='secondary'>
-                            Submit Schedule
-                        </Button> */}
-                        <CreateScheduleModal task={data} disableTrigger={soals.length===0} />
-                        <TaskActions task={data} />
+                        <CreateScheduleModal task={dataTask} disableTrigger={soals?.results.length===0} />
+                        <TaskActions task={dataTask} />
                     </CardFooter>
                 </Card>
 

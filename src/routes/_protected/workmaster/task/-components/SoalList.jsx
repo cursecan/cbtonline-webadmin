@@ -6,10 +6,10 @@ import EditSoalModal from "./soal/EditSoalModal";
 import DeleteSoalModal from "./soal/DeleteSoalModal";
 import UploadImageSoal from "./soal/UploadImageSoal";
 
-const SoalList = ({soals=[]}) => {
+const SoalList = ({soals}) => {
     const { id } = useParams({from: '/_protected/workmaster/task/$id'})
 
-    if (soals?.length === 0) {
+    if (soals?.results.length === 0) {
         return <EmptySoal taskId={id} />
     }
 
@@ -18,7 +18,7 @@ const SoalList = ({soals=[]}) => {
         <div className="">
             <div className="space-y-6">
                 {
-                    soals.map((i,index) => {
+                    soals?.results.map((i,index) => {
                         return (
                             <div key={index}>
                                 <div className="justify-between flex">
